@@ -1,0 +1,17 @@
+{
+  "name": "zenbite-photos",
+  "version": "1.0.0",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "license": "UNLICENSED",
+  "description": "Photo library for the Zenbite app, published to GitHub Pages.",
+  "dependencies": {
+    "sharp": "0.34.5"
+  },
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  }
+}
