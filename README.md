@@ -34,8 +34,28 @@ A matched photo gets:
 - the product name as its caption ("Noosa"; the catalogue number is dropped)
 - a **Buy this print** link
 
-Unmatched photos have no caption and no link. The build log lists every match, plus a
-warning when a name matches but the pictures don't.
+The build log lists every match, plus a warning when a name matches but the pictures don't.
+
+## Location captions (automatic)
+
+Photos that aren't shop prints are captioned with where they were taken:
+
+1. **Lightroom's place name**, if set (Sublocation, Location or City in the Location panel).
+   Lightroom Classic fills these from the GPS when *Catalog Settings → Metadata →
+   Enable reverse geocoding* is on.
+2. Otherwise **the GPS position**: the app looks up the suburb with Apple Maps,
+   e.g. "Scotland Island".
+
+For this to work, the export must keep location data:
+- **Lightroom Classic:** Export → Metadata → Include *All Except Camera Raw Info*, and
+  **untick "Remove Location Info"**.
+- **Lightroom:** Export → Metadata → *All metadata*, with **Include location info** on.
+
+**Privacy:** GPS is rounded to about 1 km before it's published, which is still enough
+to name the suburb. The published images themselves contain no GPS or other metadata.
+
+Caption order: `photo-details.json` → shop print name → Lightroom place name → GPS suburb.
+A photo with none of these has no caption.
 
 ## Overrides (optional)
 

@@ -10,6 +10,9 @@
 // caption from the product title and a "Buy this print" link. Because old-style camera names
 // repeat across shoots, a name match is only accepted if the images also look alike.
 //
+// Photos that aren't shop prints are captioned from Lightroom's location fields, or failing
+// that, get GPS coordinates (rounded to ~1 km) that the app turns into a suburb name.
+//
 // photo-details.json can override any of this per file:
 //   { "DJI_0004.jpg": { "title": "Careel Bay", "shop": "careel-bay-1240" } }
 //   { "DJI_0005.jpg": { "shop": false } }   ← never link this photo
@@ -20,6 +23,7 @@
 import { createHash } from "node:crypto";
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
+import exifr from "exifr";
 import sharp from "sharp";
 
 const root = path.resolve(import.meta.dirname, "..");
@@ -65,6 +69,34 @@ function captionFromProductTitle(title) {
 /// "DJI_0004.jpg" → "dji-0004", for output file names.
 function slug(base) {
   return base.normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+// MARK: - Location
+
+/// Coordinates are rounded to 2 decimal places (about 1 km) before publishing, because
+/// photos.json is public. That's still precise enough for the app to name the suburb.
+const COORDINATE_DECIMALS = 2;
+
+/// The place a photo was taken, from its embedded metadata (null if Lightroom removed it).
+/// `name` comes from Lightroom's location fields, which it fills from the GPS when reverse
+/// geocoding is enabled; `latitude`/`longitude` are rounded for privacy.
+async function readLocation(source) {
+  let data;
+  try {
+    data = await exifr.parse(source, { gps: true, iptc: true, xmp: true, tiff: false, exif: false });
+  } catch {
+    return null;
+  }
+  if (!data) return null;
+
+  const name = [data.Sublocation, data.Location, data.City].find((v) => typeof v === "string" && v.trim())?.trim();
+  const round = (v) => Number(v.toFixed(COORDINATE_DECIMALS));
+  const hasGPS = Number.isFinite(data.latitude) && Number.isFinite(data.longitude);
+  if (!name && !hasGPS) return null;
+  return {
+    ...(name ? { name } : {}),
+    ...(hasGPS ? { latitude: round(data.latitude), longitude: round(data.longitude) } : {}),
+  };
 }
 
 // MARK: - Image comparison
@@ -209,16 +241,27 @@ async function main() {
     }
     if (shopHandle) linked++;
 
-    const title = extra.title ?? (productTitle ? captionFromProductTitle(productTitle) : null);
+    // Caption, in order of preference: photo-details.json, the shop print's name, the place
+    // name Lightroom stored. Failing all of those, the app names the place from `location`.
+    const location = await readLocation(source);
+    const title =
+      extra.title ?? (productTitle ? captionFromProductTitle(productTitle) : null) ?? location?.name ?? null;
+    const coordinates =
+      !title && location?.latitude !== undefined
+        ? { location: { latitude: location.latitude, longitude: location.longitude } }
+        : {};
+
     photos.push({
       id: photoID(base),
       ...(title ? { title } : {}),
+      ...coordinates,
       // Relative to photos.json, so the library works on any domain.
       image: `large/${outputName}`,
       thumbnail: `thumb/${outputName}`,
       ...(shopHandle ? { shopURL: `${STORE_URL}/products/${shopHandle}` } : {}),
     });
-    console.log(`✓ ${file}${shopHandle ? `  →  ${title ?? shopHandle}` : ""}`);
+    const note = title ?? (coordinates.location ? `GPS ${location.latitude}, ${location.longitude}` : "no caption");
+    console.log(`✓ ${file}  →  ${note}${shopHandle ? "  (shop link)" : ""}`);
   }
 
   await writeFile(path.join(distDir, "photos.json"), JSON.stringify({ version: 1, photos }, null, 2));
