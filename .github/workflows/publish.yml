@@ -1,10 +1,15 @@
-# Builds resized copies of everything in photos/ and publishes them to GitHub Pages.
+# Builds resized copies of everything in photos/, links them to shop prints,
+# and publishes them to GitHub Pages.
 name: Publish photos
 
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Daily, so prints newly added to the shop get linked without a push.
+  # 19:17 UTC is 5:17 am in Queensland.
+  schedule:
+    - cron: "17 19 * * *"
 
 permissions:
   contents: read

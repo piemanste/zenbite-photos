@@ -1,35 +1,53 @@
 # Zenbite photos
 
 The photo library for the Zenbite app. Every push to `main` resizes the photos and
-publishes them, and the app picks up the changes the next time it opens.
+publishes them, and the app picks up the changes the next time it opens. It also
+rebuilds once a day, so prints you add to the shop get linked automatically.
 
 ## Adding and removing photos
 
-1. Export the photo as a JPEG, **3000 px or less on the long edge**, about 85% quality.
-   Don't add full-size camera files: they make the repo too big.
-2. Name it after what it shows. The file name becomes the caption:
-   `Noosa.jpg` shows as "Noosa". Underscores become spaces, and Finder's
-   duplicate suffix is dropped (`Noosa (2).jpg` also shows as "Noosa").
-3. Put it in `photos/`, then commit and push.
+1. Export from Lightroom as JPEG: **3000 px on the long edge** (2400 × 3000 for 4:5),
+   **quality ~80**, **sRGB**. Keep the original file name (e.g. `DJI_0004.jpg`).
+2. Put it in `photos/`. Subfolders are fine, e.g. `photos/2026 Careel Bay/`.
+3. Commit and push.
 
-To remove a photo, delete it from `photos/` and push.
+To remove a photo, delete it and push.
 
-**Don't rename photos** once they're published: the name is how people's favorites
-find the photo, so renaming one breaks those favorites.
+Portrait photos look best. The app fills a portrait iPhone screen, so only about the
+middle 60% of a 4:5 photo's width is visible there; iPad shows nearly all of it.
 
-Portrait or square photos look best. The app fills a portrait iPhone screen, so the
-sides of landscape photos get cropped.
+**Don't rename photos after they're published.** The name is how favorites find
+the photo, so a rename breaks them. Re-exporting with Lightroom's `-2` style suffix is
+fine: `DJI_0004-2.jpg` is treated as the same photo as `DJI_0004.jpg`.
 
-## Captions and shop links (optional)
+If two photos have the same name (older drone names like `DJI_0004` repeat between
+flights), the build stops and lists them. Rename one of the pair before it's published.
 
-`photo-details.json` changes the caption or adds a **Buy this print** link for any photo.
-`shop` is the product's handle: the end of its URL on stemarsh.com
-(`stemarsh.com/products/noosa-1159` → `noosa-1159`).
+## Shop links and captions (automatic)
+
+Each photo is matched to a print on stemarsh.com by its file name. Shopify keeps the
+original export name, so `DJI_0720.jpg` here matches the Noosa print whose image is
+`DJI_0720-2-3.jpg`. To avoid linking the wrong print when names repeat, the two images
+must also look alike.
+
+A matched photo gets:
+- the product name as its caption ("Noosa"; the catalogue number is dropped)
+- a **Buy this print** link
+
+Unmatched photos have no caption and no link. The build log lists every match, plus a
+warning when a name matches but the pictures don't.
+
+## Overrides (optional)
+
+`photo-details.json` changes the caption or the link for any photo, keyed by file name.
+`shop` is the end of the product's URL (`stemarsh.com/products/noosa-1159` → `noosa-1159`),
+or `false` to never link the photo.
 
 ```json
 {
-  "Noosa.jpg": { "title": "Noosa Heads", "shop": "noosa-1159" },
-  "Tea Tree Bay.jpg": { "shop": "tea-tree-bay-1171" }
+  "DJI_0004.jpg": { "title": "Careel Bay" },
+  "DJI_0720.jpg": { "shop": "noosa-1159" },
+  "P8060535.jpg": { "shop": false }
 }
 ```
 
