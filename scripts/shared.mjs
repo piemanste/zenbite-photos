@@ -1,4 +1,4 @@
-// Helpers shared by prepare.mjs and build.mjs.
+// Helpers shared by shrink.mjs and build.mjs.
 
 import { readdir } from "node:fs/promises";
 import path from "node:path";
