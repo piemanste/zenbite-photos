@@ -43,8 +43,8 @@ export function findDuplicateNames(files) {
   );
 }
 
-/// GPS is rounded to 2 decimal places (about 1 km) because everything here is public.
-/// That's still precise enough for the app to name the suburb.
+/// GPS in photos.json is rounded to 2 decimal places (about 1 km): enough for the app to
+/// name the suburb, and it keeps the list small.
 const COORDINATE_DECIMALS = 2;
 
 /// Where a photo was taken, from its embedded metadata, or null if there's none.

@@ -2,7 +2,7 @@
   "name": "zenbite-photos",
   "version": "1.0.0",
   "scripts": {
-    "prepare-photos": "node scripts/prepare.mjs",
+    "shrink-photos": "node scripts/shrink.mjs",
     "build": "node scripts/build.mjs"
   },
   "license": "UNLICENSED",

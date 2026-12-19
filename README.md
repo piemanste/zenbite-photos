@@ -8,18 +8,15 @@ rebuilds once a day, so prints you add to the shop get linked automatically.
 
 1. Export from Lightroom as JPEG, **sRGB**, with metadata **including location**
    (see *Location captions* below). Keep the original file name (e.g. `DJI_0004.jpg`).
-   Any size and quality is fine.
 2. Put it in `photos/`. Subfolders are fine, e.g. `photos/2026 Careel Bay/`.
-3. **Prepare it:** in Terminal, in this folder, run `npm run prepare-photos`.
-   This shrinks each new photo to 3000 px at quality 80, saves where it was taken
-   (rounded to ~1 km) in `photo-locations.json`, and **strips its metadata, including
-   the exact GPS position**. It rewrites the files in place; your Lightroom originals are
-   untouched. Photos that are already prepared are skipped.
-4. Commit and push (including `photo-locations.json`).
+3. **Optional, recommended:** in Terminal, in this folder, run `npm run shrink-photos`.
+   It shrinks any photo over 3000 px to 3000 px at quality 80, roughly halving its size,
+   and keeps all metadata including GPS. It rewrites the files in place; your Lightroom
+   originals are untouched. Without it, 700 photos is about 1.8 GB; with it, about 900 MB
+   (GitHub recommends under 1 GB).
+4. Commit and push.
 
-**This repo is public**, so step 3 matters: anything pushed without it would publish
-the exact spot each photo was taken. As a safety net, the build refuses to publish if
-any photo still has GPS, and lists the ones to prepare.
+Photos are public here, including their GPS position.
 
 To remove a photo, delete it and push.
 
@@ -60,9 +57,6 @@ For this to work, the export must keep location data:
 - **Lightroom Classic:** Export → Metadata → Include *All Except Camera Raw Info*, and
   **untick "Remove Location Info"**.
 - **Lightroom:** Export → Metadata → *All metadata*, with **Include location info** on.
-
-**Privacy:** `npm run prepare-photos` rounds GPS to about 1 km and strips it from the
-photos before they're committed. That's still enough to name the suburb.
 
 Caption order: `photo-details.json` → shop print name → Lightroom place name → GPS suburb.
 A photo with none of these has no caption.

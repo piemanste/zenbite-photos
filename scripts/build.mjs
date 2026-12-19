@@ -11,8 +11,7 @@
 // repeat across shoots, a name match is only accepted if the images also look alike.
 //
 // Photos that aren't shop prints are captioned from Lightroom's location fields, or failing
-// that, get GPS coordinates (rounded to ~1 km) that the app turns into a suburb name. These
-// come from photo-locations.json, which prepare.mjs writes before the metadata is stripped.
+// that, get GPS coordinates (rounded to ~1 km) that the app turns into a suburb name.
 //
 // photo-details.json can override any of this per file:
 //   { "DJI_0004.jpg": { "title": "Careel Bay", "shop": "careel-bay-1240" } }
@@ -24,12 +23,10 @@
 import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
-import exifr from "exifr";
 import sharp from "sharp";
 import { baseName, findDuplicateNames, listPhotos, photosDir, readLocation, root } from "./shared.mjs";
 
 const detailsFile = path.join(root, "photo-details.json");
-const locationsFile = path.join(root, "photo-locations.json");
 const distDir = path.join(root, "dist");
 
 const STORE_URL = "https://stemarsh.com";
@@ -137,9 +134,8 @@ async function loadJSON(file) {
 }
 
 async function main() {
-  const [details, locations, files, shopImages] = await Promise.all([
+  const [details, files, shopImages] = await Promise.all([
     loadJSON(detailsFile),
-    loadJSON(locationsFile),
     listPhotos(),
     loadShopImages(),
   ]);
@@ -152,19 +148,6 @@ async function main() {
 
   const duplicates = findDuplicateNames(files);
   if (duplicates) throw new Error(duplicates);
-
-  // Photos must go through `npm run prepare-photos` first, which strips their exact GPS.
-  // Refuse to publish any that skipped it, so the mistake is noticed and fixed.
-  const unprepared = [];
-  for (const file of files) {
-    if (await exifr.gps(path.join(photosDir, file)).catch(() => null)) unprepared.push(file);
-  }
-  if (unprepared.length > 0) {
-    throw new Error(
-      "These photos still contain their exact GPS position. Run `npm run prepare-photos`, then commit again:\n" +
-        unprepared.map((f) => "  • " + f).join("\n"),
-    );
-  }
 
   await rm(distDir, { recursive: true, force: true });
   for (const size of Object.keys(SIZES)) await mkdir(path.join(distDir, size), { recursive: true });
@@ -206,8 +189,7 @@ async function main() {
 
     // Caption, in order of preference: photo-details.json, the shop print's name, the place
     // name Lightroom stored. Failing all of those, the app names the place from `location`.
-    // Prepared photos have no metadata left, so their location comes from photo-locations.json.
-    const location = locations[base] ?? (await readLocation(source));
+    const location = await readLocation(source);
     const title =
       extra.title ?? (productTitle ? captionFromProductTitle(productTitle) : null) ?? location?.name ?? null;
     const coordinates =
