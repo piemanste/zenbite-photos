@@ -33,16 +33,19 @@ flights), the build stops and lists them. Rename one of the pair before it's pub
 
 ## Shop links and captions (automatic)
 
-Each photo is matched to a print on stemarsh.com by its file name. Shopify keeps the
-original export name, so `DJI_0720.jpg` here matches the Noosa print whose image is
-`DJI_0720-2-3.jpg`. To avoid linking the wrong print when names repeat, the two images
-must also look alike.
+Each photo is matched to a print on stemarsh.com by comparing the pictures. File names
+aren't needed: the build compares every photo with every product's main image, allowing
+for crops, stretching to square and re-edits (see `scripts/shop-match.mjs`).
+It only links a photo automatically when the match is certain.
 
 A matched photo gets:
 - the product name as its caption ("Noosa"; the catalogue number is dropped)
 - a **Buy this print** link
 
-The build log lists every match, plus a warning when a name matches but the pictures don't.
+The build log lists every match. At the end it lists **possible matches**: photos that look
+like a print but not certainly (often calm water or heavily re-edited prints). Each line is
+ready to paste into `photo-details.json`. Check the link, then paste the line if it's right,
+or add `"shop": false` to stop the suggestion. Locally, `npm run build` shows the same list.
 
 ## Location captions (automatic)
 

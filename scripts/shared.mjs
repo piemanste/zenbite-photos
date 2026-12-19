@@ -22,10 +22,12 @@ export async function listPhotos(dir = photosDir, prefix = "") {
 
 /// The part of a file name that identifies the original shot. Strips folders, the extension,
 /// and the suffixes Lightroom and Shopify add: "DJI_0720-2-3.jpg" → "dji_0720",
-/// "DJI_0066-Enhanced-NR-3.jpg" → "dji_0066".
+/// "DJI_0066-Enhanced-NR-3.jpg" → "dji_0066". Also drops the ID Shopify appends when a name is
+/// uploaded twice: "DJI_0093_8101e205-a59a-4fdd-b8c3-008eb3bf2907.jpg" → "dji_0093".
 export function baseName(fileName) {
   return path.parse(fileName).name
     .toLowerCase()
+    .replace(/_[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, "")
     .replace(/(-enhanced(-nr|-sr)?|-edit|-duplicate|[- ]copy|-\d+)+$/, "");
 }
 

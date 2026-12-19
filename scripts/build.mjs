@@ -5,10 +5,9 @@
 //   large/<name>.jpg   – full-screen copy, 2400 px on the long edge
 //   thumb/<name>.jpg   – thumbnail for the favorites list, 400 px on the long edge
 //
-// Photos are matched to prints in the stemarsh.com Shopify store by file name: Shopify keeps
-// the original export name (e.g. DJI_0720.jpg is stored as DJI_0720-2-3.jpg). A match adds a
-// caption from the product title and a "Buy this print" link. Because old-style camera names
-// repeat across shoots, a name match is only accepted if the images also look alike.
+// Photos are matched to prints in the stemarsh.com Shopify store by comparing the pictures
+// (see shop-match.mjs). A match adds a caption from the product title and a "Buy this print"
+// link. Likely matches that aren't certain enough are listed at the end, ready to confirm.
 //
 // Photos that aren't shop prints are captioned from Lightroom's location fields, or failing
 // that, get GPS coordinates (rounded to ~1 km) that the app turns into a suburb name.
@@ -25,6 +24,7 @@ import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
 import { baseName, findDuplicateNames, listPhotos, photosDir, readLocation, root } from "./shared.mjs";
+import { loadShop, matchPhoto } from "./shop-match.mjs";
 
 const detailsFile = path.join(root, "photo-details.json");
 const distDir = path.join(root, "dist");
@@ -34,11 +34,6 @@ const SIZES = {
   large: { longEdge: 2400, quality: 80 },
   thumb: { longEdge: 400, quality: 75 },
 };
-
-/// Below this, a library photo and a shop image are treated as the same picture.
-/// Calibrated on the store's prints: the same photo re-cropped or brightened scored ≤ 0.65,
-/// different photos scored ≥ 0.78.
-const SAME_IMAGE_THRESHOLD = 0.7;
 
 // MARK: - Names
 
@@ -59,69 +54,6 @@ function slug(base) {
   return base.normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 }
 
-// MARK: - Image comparison
-
-/// A tiny fingerprint of the centre of an image, normalised for brightness and contrast.
-async function fingerprint(input) {
-  const { data } = await sharp(input)
-    .rotate()
-    .resize(16, 16, { fit: "cover" })
-    .removeAlpha()
-    .raw()
-    .toBuffer({ resolveWithObject: true });
-  const values = Array.from(data);
-  const mean = values.reduce((a, b) => a + b, 0) / values.length;
-  const spread = Math.sqrt(values.reduce((a, b) => a + (b - mean) ** 2, 0) / values.length) || 1;
-  return values.map((v) => (v - mean) / spread);
-}
-
-function difference(a, b) {
-  return a.reduce((sum, v, i) => sum + Math.abs(v - b[i]), 0) / a.length;
-}
-
-// MARK: - Shopify
-
-/// Every product image in the store, indexed by base file name.
-async function loadShopImages() {
-  const byBase = new Map();
-  for (let page = 1; ; page++) {
-    const response = await fetch(`${STORE_URL}/products.json?limit=250&page=${page}`);
-    if (!response.ok) throw new Error(`Couldn't load the shop's products (HTTP ${response.status})`);
-    const { products } = await response.json();
-    for (const product of products) {
-      for (const image of product.images) {
-        const base = baseName(decodeURIComponent(new URL(image.src).pathname.split("/").pop()));
-        const entry = { product, imageURL: image.src };
-        byBase.set(base, [...(byBase.get(base) ?? []), entry]);
-      }
-    }
-    if (products.length < 250) break;
-  }
-  return byBase;
-}
-
-/// The shop product showing this photo, or nil. Only candidates whose image also looks
-/// alike are accepted.
-async function findShopProduct(base, source, shopImages, fileName) {
-  const candidates = shopImages.get(base) ?? [];
-  if (candidates.length === 0) return null;
-
-  const mine = await fingerprint(source);
-  let best = null;
-  for (const candidate of candidates) {
-    // A small copy from Shopify's CDN is plenty for comparing.
-    const url = new URL(candidate.imageURL);
-    url.searchParams.set("width", "128");
-    const response = await fetch(url);
-    if (!response.ok) continue;
-    const score = difference(mine, await fingerprint(Buffer.from(await response.arrayBuffer())));
-    if (!best || score < best.score) best = { ...candidate, score };
-  }
-  if (best && best.score < SAME_IMAGE_THRESHOLD) return best.product;
-  console.warn(`⚠️  ${fileName}: a shop image has the same name ("${best?.product.title ?? base}") but looks different, so it isn't linked`);
-  return null;
-}
-
 // MARK: - Build
 
 async function loadJSON(file) {
@@ -134,11 +66,7 @@ async function loadJSON(file) {
 }
 
 async function main() {
-  const [details, files, shopImages] = await Promise.all([
-    loadJSON(detailsFile),
-    listPhotos(),
-    loadShopImages(),
-  ]);
+  const [details, files, shop] = await Promise.all([loadJSON(detailsFile), listPhotos(), loadShop()]);
 
   // photo-details.json is keyed by file name (without folders).
   const fileNames = new Set(files.map((f) => path.basename(f)));
@@ -153,6 +81,7 @@ async function main() {
   for (const size of Object.keys(SIZES)) await mkdir(path.join(distDir, size), { recursive: true });
 
   const photos = [];
+  const suggestions = [];
   let linked = 0;
   for (const file of files) {
     const fileName = path.basename(file);
@@ -178,11 +107,16 @@ async function main() {
     let productTitle = null;
     if (typeof extra.shop === "string") {
       shopHandle = extra.shop;
+      const product = shop.find((entry) => entry.product.handle === shopHandle)?.product;
+      if (product) productTitle = product.title;
+      else console.warn(`⚠️  ${fileName}: photo-details.json links to "${shopHandle}", which isn't a product in the shop`);
     } else if (extra.shop !== false) {
-      const product = await findShopProduct(base, source, shopImages, fileName);
-      if (product) {
-        shopHandle = product.handle;
-        productTitle = product.title;
+      const { match, suggestion } = await matchPhoto(source, base, shop);
+      if (match) {
+        shopHandle = match.handle;
+        productTitle = match.title;
+      } else if (suggestion) {
+        suggestions.push({ fileName, product: suggestion.product });
       }
     }
     if (shopHandle) linked++;
@@ -215,6 +149,15 @@ async function main() {
     path.join(distDir, "index.html"),
     `<!doctype html><title>Zenbite photos</title><p>${photos.length} photos. See <a href="photos.json">photos.json</a>.</p>\n`,
   );
+  if (suggestions.length > 0) {
+    console.log(
+      `\n${suggestions.length} photo${suggestions.length === 1 ? " looks" : "s look"} like a shop print, but not certainly. ` +
+        `Check each one, and add the ones that are right to photo-details.json (or "shop": false to stop the suggestion):`,
+    );
+    for (const { fileName, product } of suggestions) {
+      console.log(`  ${JSON.stringify(fileName)}: { "shop": ${JSON.stringify(product.handle)} },   ← ${product.title}  ${STORE_URL}/products/${product.handle}`);
+    }
+  }
   console.log(`\nBuilt ${photos.length} photo${photos.length === 1 ? "" : "s"} (${linked} linked to the shop) into dist/`);
 }
 
