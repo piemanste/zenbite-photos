@@ -6,10 +6,20 @@ rebuilds once a day, so prints you add to the shop get linked automatically.
 
 ## Adding and removing photos
 
-1. Export from Lightroom as JPEG: **3000 px on the long edge** (2400 × 3000 for 4:5),
-   **quality ~80**, **sRGB**. Keep the original file name (e.g. `DJI_0004.jpg`).
+1. Export from Lightroom as JPEG, **sRGB**, with metadata **including location**
+   (see *Location captions* below). Keep the original file name (e.g. `DJI_0004.jpg`).
+   Any size and quality is fine.
 2. Put it in `photos/`. Subfolders are fine, e.g. `photos/2026 Careel Bay/`.
-3. Commit and push.
+3. **Prepare it:** in Terminal, in this folder, run `npm run prepare-photos`.
+   This shrinks each new photo to 3000 px at quality 80, saves where it was taken
+   (rounded to ~1 km) in `photo-locations.json`, and **strips its metadata, including
+   the exact GPS position**. It rewrites the files in place; your Lightroom originals are
+   untouched. Photos that are already prepared are skipped.
+4. Commit and push (including `photo-locations.json`).
+
+**This repo is public**, so step 3 matters: anything pushed without it would publish
+the exact spot each photo was taken. As a safety net, the build refuses to publish if
+any photo still has GPS, and lists the ones to prepare.
 
 To remove a photo, delete it and push.
 
@@ -17,8 +27,9 @@ Portrait photos look best. The app fills a portrait iPhone screen, so only about
 middle 60% of a 4:5 photo's width is visible there; iPad shows nearly all of it.
 
 **Don't rename photos after they're published.** The name is how favorites find
-the photo, so a rename breaks them. Re-exporting with Lightroom's `-2` style suffix is
-fine: `DJI_0004-2.jpg` is treated as the same photo as `DJI_0004.jpg`.
+the photo, so a rename breaks them. Lightroom's suffixes are ignored, so
+`DJI_0004-2.jpg`, `DJI_0004-Edit.jpg` and `DJI_0004-Enhanced-NR.jpg` all count as the same
+photo as `DJI_0004.jpg`. That also means you can only keep **one** export of each shot.
 
 If two photos have the same name (older drone names like `DJI_0004` repeat between
 flights), the build stops and lists them. Rename one of the pair before it's published.
@@ -40,19 +51,18 @@ The build log lists every match, plus a warning when a name matches but the pict
 
 Photos that aren't shop prints are captioned with where they were taken:
 
-1. **Lightroom's place name**, if set (Sublocation, Location or City in the Location panel).
-   Lightroom Classic fills these from the GPS when *Catalog Settings → Metadata →
-   Enable reverse geocoding* is on.
+1. **Lightroom's place name**, if you've set Sublocation or Location in the Location panel.
+   (City isn't used: Lightroom fills it with the council area, e.g. "Sunshine Coast".)
 2. Otherwise **the GPS position**: the app looks up the suburb with Apple Maps,
-   e.g. "Scotland Island".
+   e.g. "Scotland Island", "Noosa Heads", "Maroochydore".
 
 For this to work, the export must keep location data:
 - **Lightroom Classic:** Export → Metadata → Include *All Except Camera Raw Info*, and
   **untick "Remove Location Info"**.
 - **Lightroom:** Export → Metadata → *All metadata*, with **Include location info** on.
 
-**Privacy:** GPS is rounded to about 1 km before it's published, which is still enough
-to name the suburb. The published images themselves contain no GPS or other metadata.
+**Privacy:** `npm run prepare-photos` rounds GPS to about 1 km and strips it from the
+photos before they're committed. That's still enough to name the suburb.
 
 Caption order: `photo-details.json` → shop print name → Lightroom place name → GPS suburb.
 A photo with none of these has no caption.

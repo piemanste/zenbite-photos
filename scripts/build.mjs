@@ -11,7 +11,8 @@
 // repeat across shoots, a name match is only accepted if the images also look alike.
 //
 // Photos that aren't shop prints are captioned from Lightroom's location fields, or failing
-// that, get GPS coordinates (rounded to ~1 km) that the app turns into a suburb name.
+// that, get GPS coordinates (rounded to ~1 km) that the app turns into a suburb name. These
+// come from photo-locations.json, which prepare.mjs writes before the metadata is stripped.
 //
 // photo-details.json can override any of this per file:
 //   { "DJI_0004.jpg": { "title": "Careel Bay", "shop": "careel-bay-1240" } }
@@ -21,14 +22,14 @@
 // (so new shop prints get linked), then publishes dist/ to GitHub Pages.
 
 import { createHash } from "node:crypto";
-import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import exifr from "exifr";
 import sharp from "sharp";
+import { baseName, findDuplicateNames, listPhotos, photosDir, readLocation, root } from "./shared.mjs";
 
-const root = path.resolve(import.meta.dirname, "..");
-const photosDir = path.join(root, "photos");
 const detailsFile = path.join(root, "photo-details.json");
+const locationsFile = path.join(root, "photo-locations.json");
 const distDir = path.join(root, "dist");
 
 const STORE_URL = "https://stemarsh.com";
@@ -36,7 +37,6 @@ const SIZES = {
   large: { longEdge: 2400, quality: 80 },
   thumb: { longEdge: 400, quality: 75 },
 };
-const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp", ".tif", ".tiff"]);
 
 /// Below this, a library photo and a shop image are treated as the same picture.
 /// Calibrated on the store's prints: the same photo re-cropped or brightened scored ≤ 0.65,
@@ -44,15 +44,6 @@ const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".heic", ".heif", ".w
 const SAME_IMAGE_THRESHOLD = 0.7;
 
 // MARK: - Names
-
-/// The part of a file name that identifies the original shot. Strips the extension and the
-/// suffixes Lightroom and Shopify add: "DJI_0720-2-3.jpg" → "dji_0720",
-/// "DJI_0066-Enhanced-NR-3.jpg" → "dji_0066".
-function baseName(fileName) {
-  return path.parse(fileName).name
-    .toLowerCase()
-    .replace(/(-enhanced(-nr|-sr)?|-edit|-\d+)+$/, "");
-}
 
 /// A stable numeric ID, so favorites keep pointing at the same photo across rebuilds and
 /// re-exports. Based on the base name, so "DJI_0720.jpg" and "DJI_0720-2.jpg" share an ID.
@@ -69,34 +60,6 @@ function captionFromProductTitle(title) {
 /// "DJI_0004.jpg" → "dji-0004", for output file names.
 function slug(base) {
   return base.normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-}
-
-// MARK: - Location
-
-/// Coordinates are rounded to 2 decimal places (about 1 km) before publishing, because
-/// photos.json is public. That's still precise enough for the app to name the suburb.
-const COORDINATE_DECIMALS = 2;
-
-/// The place a photo was taken, from its embedded metadata (null if Lightroom removed it).
-/// `name` comes from Lightroom's location fields, which it fills from the GPS when reverse
-/// geocoding is enabled; `latitude`/`longitude` are rounded for privacy.
-async function readLocation(source) {
-  let data;
-  try {
-    data = await exifr.parse(source, { gps: true, iptc: true, xmp: true, tiff: false, exif: false });
-  } catch {
-    return null;
-  }
-  if (!data) return null;
-
-  const name = [data.Sublocation, data.Location, data.City].find((v) => typeof v === "string" && v.trim())?.trim();
-  const round = (v) => Number(v.toFixed(COORDINATE_DECIMALS));
-  const hasGPS = Number.isFinite(data.latitude) && Number.isFinite(data.longitude);
-  if (!name && !hasGPS) return null;
-  return {
-    ...(name ? { name } : {}),
-    ...(hasGPS ? { latitude: round(data.latitude), longitude: round(data.longitude) } : {}),
-  };
 }
 
 // MARK: - Image comparison
@@ -164,27 +127,22 @@ async function findShopProduct(base, source, shopImages, fileName) {
 
 // MARK: - Build
 
-async function listPhotos(dir, prefix = "") {
-  const files = [];
-  for (const entry of await readdir(dir, { withFileTypes: true })) {
-    const relative = path.join(prefix, entry.name);
-    if (entry.isDirectory()) files.push(...(await listPhotos(path.join(dir, entry.name), relative)));
-    else if (IMAGE_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) files.push(relative);
-  }
-  return files.sort((a, b) => a.localeCompare(b));
-}
-
-async function loadDetails() {
+async function loadJSON(file) {
   try {
-    return JSON.parse(await readFile(detailsFile, "utf8"));
+    return JSON.parse(await readFile(file, "utf8"));
   } catch (error) {
     if (error.code === "ENOENT") return {};
-    throw new Error(`photo-details.json is not valid JSON: ${error.message}`);
+    throw new Error(`${path.basename(file)} is not valid JSON: ${error.message}`);
   }
 }
 
 async function main() {
-  const [details, files, shopImages] = await Promise.all([loadDetails(), listPhotos(photosDir), loadShopImages()]);
+  const [details, locations, files, shopImages] = await Promise.all([
+    loadJSON(detailsFile),
+    loadJSON(locationsFile),
+    listPhotos(),
+    loadShopImages(),
+  ]);
 
   // photo-details.json is keyed by file name (without folders).
   const fileNames = new Set(files.map((f) => path.basename(f)));
@@ -192,14 +150,19 @@ async function main() {
     if (!fileNames.has(name)) console.warn(`⚠️  photo-details.json mentions "${name}", but there's no such file in photos/`);
   }
 
-  // Two files from the same shot (or two shoots with the same camera number) would share an ID.
-  const byBase = new Map();
-  for (const file of files) byBase.set(baseName(file), [...(byBase.get(baseName(file)) ?? []), file]);
-  const clashes = [...byBase.values()].filter((group) => group.length > 1);
-  if (clashes.length > 0) {
+  const duplicates = findDuplicateNames(files);
+  if (duplicates) throw new Error(duplicates);
+
+  // Photos must go through `npm run prepare-photos` first, which strips their exact GPS.
+  // Refuse to publish any that skipped it, so the mistake is noticed and fixed.
+  const unprepared = [];
+  for (const file of files) {
+    if (await exifr.gps(path.join(photosDir, file)).catch(() => null)) unprepared.push(file);
+  }
+  if (unprepared.length > 0) {
     throw new Error(
-      "These photos have the same name, so they can't be told apart. Rename or remove one of each:\n" +
-        clashes.map((group) => "  • " + group.join("  and  ")).join("\n"),
+      "These photos still contain their exact GPS position. Run `npm run prepare-photos`, then commit again:\n" +
+        unprepared.map((f) => "  • " + f).join("\n"),
     );
   }
 
@@ -243,7 +206,8 @@ async function main() {
 
     // Caption, in order of preference: photo-details.json, the shop print's name, the place
     // name Lightroom stored. Failing all of those, the app names the place from `location`.
-    const location = await readLocation(source);
+    // Prepared photos have no metadata left, so their location comes from photo-locations.json.
+    const location = locations[base] ?? (await readLocation(source));
     const title =
       extra.title ?? (productTitle ? captionFromProductTitle(productTitle) : null) ?? location?.name ?? null;
     const coordinates =
