@@ -1,5 +1,5 @@
-# Builds resized copies of everything in photos/, links them to shop prints,
-# and publishes them to GitHub Pages.
+# Builds the photo library from the originals in the private Blob store (originals.json),
+# links them to shop prints, and publishes it to GitHub Pages.
 name: Publish photos
 
 on:
@@ -34,7 +34,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Originals already downloaded by an earlier run, so only new ones are fetched.
+      - uses: actions/cache@v4
+        with:
+          path: .cache/originals
+          key: originals-${{ hashFiles('originals.json') }}
+          restore-keys: originals-
       - run: npm run build
+        env:
+          BLOB_READ_WRITE_TOKEN: ${{ secrets.BLOB_READ_WRITE_TOKEN }}
+          # Set this repository variable to https://stemarsh.com once its image service is live.
+          IMAGE_SERVICE: ${{ vars.IMAGE_SERVICE }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

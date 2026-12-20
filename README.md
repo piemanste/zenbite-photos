@@ -6,30 +6,39 @@ rebuilds once a day, so prints you add to the shop get linked automatically.
 
 ## Adding and removing photos
 
-1. Export from Lightroom as JPEG, **sRGB**, with metadata **including location**
+The originals live in a private Vercel Blob store, shared with stemarsh.com, which prints
+from the same files. Nobody can open them by URL. `originals.json` lists them.
+
+**Setup, once:** create `.env.local` in this folder with the store's token, which is
+`BLOB_READ_WRITE_TOKEN` in the stemarsh project's environment variables on Vercel:
+
+```
+BLOB_READ_WRITE_TOKEN=vercel_blob_rw_...
+```
+
+**To add photos:**
+
+1. Export from Lightroom as JPEG, **sRGB**, **full size**, with metadata **including location**
    (see *Location captions* below). Keep the original file name (e.g. `DJI_0004.jpg`).
-2. Put it in `photos/`. Subfolders are fine, e.g. `photos/2026 Careel Bay/`.
-3. **Optional, recommended:** in Terminal, in this folder, run `npm run shrink-photos`.
-   It shrinks any photo over 3000 px to 3000 px at quality 80, roughly halving its size,
-   and keeps all metadata including GPS. It rewrites the files in place; your Lightroom
-   originals are untouched. Without it, 700 photos is about 1.8 GB; with it, about 900 MB
-   (GitHub recommends under 1 GB).
-4. Commit and push.
+2. In Terminal, in this folder: `npm run upload -- ~/path/to/exports` (a folder or files).
+   It uploads new photos and replaces re-edited ones, and updates `originals.json`.
+3. Commit and push `originals.json`. The app picks the photos up after the next build.
 
-Photos are public here, including their GPS position.
-
-To remove a photo, delete it and push.
-
-Portrait photos look best. The app fills a portrait iPhone screen, so only about the
-middle 60% of a 4:5 photo's width is visible there; iPad shows nearly all of it.
+To remove a photo, delete its line from `originals.json` and push.
 
 **Don't rename photos after they're published.** The name is how favorites find
 the photo, so a rename breaks them. Lightroom's suffixes are ignored, so
 `DJI_0004-2.jpg`, `DJI_0004-Edit.jpg` and `DJI_0004-Enhanced-NR.jpg` all count as the same
-photo as `DJI_0004.jpg`. That also means you can only keep **one** export of each shot.
+photo as `DJI_0004.jpg`, and uploading one replaces the other.
 
 If two photos have the same name (older drone names like `DJI_0004` repeat between
 flights), the build stops and lists them. Rename one of the pair before it's published.
+
+Portrait photos look best. The app fills a portrait iPhone screen, so only about the
+middle 60% of a 4:5 photo's width is visible there; iPad shows nearly all of it.
+
+A print sold on stemarsh.com that shouldn't be in the app: upload it the same way and add
+`"app": false` for it in `photo-details.json`.
 
 ## Shop links and captions (automatic)
 
@@ -86,4 +95,10 @@ or `false` to never link the photo.
 | `large/` | 2400 px copies for full-screen cards and sharing |
 | `thumb/` | 400 px copies for the favorites list |
 
+Once stemarsh.com's image service is live, set the repository variable `IMAGE_SERVICE` to
+`https://stemarsh.com` (Settings > Secrets and variables > Actions > Variables). Then
+`photos.json` links to `stemarsh.com/img/<id>/2400` and `/400`, resized on request from the
+same originals, and `large/` and `thumb/` are no longer made.
+
+The build needs the `BLOB_READ_WRITE_TOKEN` repository secret to download the originals.
 To preview locally: `npm install`, then `npm run build`, and look in `dist/`.

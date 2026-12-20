@@ -1,9 +1,14 @@
 // Builds the published photo library for the Zenbite app.
 //
-// Reads every image in photos/ (subfolders included) and writes dist/ with:
+// The originals are in a private Vercel Blob store, listed in originals.json (see
+// originals.mjs and `npm run upload`). The build downloads them and writes dist/ with:
 //   photos.json        – the list the app downloads
 //   large/<name>.jpg   – full-screen copy, 2400 px on the long edge
 //   thumb/<name>.jpg   – thumbnail for the favorites list, 400 px on the long edge
+//
+// Once stemarsh.com's image service is live, set IMAGE_SERVICE=https://stemarsh.com and
+// photos.json links straight to it (stemarsh.com/img/<id>/<width>?v=<hash>), resized on
+// request from the same originals. dist/ then holds only photos.json.
 //
 // Photos are matched to prints in the stemarsh.com Shopify store by comparing the pictures
 // (see shop-match.mjs). A match adds a caption from the product title and a "Buy this print"
@@ -23,13 +28,15 @@ import { createHash } from "node:crypto";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import sharp from "sharp";
-import { baseName, findDuplicateNames, listPhotos, photosDir, readLocation, root } from "./shared.mjs";
+import { baseName, findDuplicateNames, readLocation, root } from "./shared.mjs";
 import { loadShop, matchPhoto } from "./shop-match.mjs";
+import { loadManifest, readOriginal, publishIndex } from "./originals.mjs";
 
 const detailsFile = path.join(root, "photo-details.json");
 const distDir = path.join(root, "dist");
 
 const STORE_URL = "https://stemarsh.com";
+const IMAGE_SERVICE = process.env.IMAGE_SERVICE?.replace(/\/$/, "") || null;
 const SIZES = {
   large: { longEdge: 2400, quality: 80 },
   thumb: { longEdge: 400, quality: 75 },
@@ -66,12 +73,16 @@ async function loadJSON(file) {
 }
 
 async function main() {
-  const [details, files, shop] = await Promise.all([loadJSON(detailsFile), listPhotos(), loadShop()]);
+  const [details, manifest, shop] = await Promise.all([loadJSON(detailsFile), loadManifest(), loadShop()]);
+  // A photo with "app": false in photo-details.json is a print only, not shown in the app.
+  const files = Object.keys(manifest).filter((name) => details[name]?.app !== false);
+  // Keep stemarsh.com's copy of the list in step (e.g. after a photo is removed by hand).
+  if (process.env.CI && process.env.BLOB_READ_WRITE_TOKEN) await publishIndex(manifest);
 
   // photo-details.json is keyed by file name (without folders).
   const fileNames = new Set(files.map((f) => path.basename(f)));
   for (const name of Object.keys(details)) {
-    if (!fileNames.has(name)) console.warn(`⚠️  photo-details.json mentions "${name}", but there's no such file in photos/`);
+    if (!fileNames.has(name)) console.warn(`⚠️  photo-details.json mentions "${name}", but it isn't in originals.json`);
   }
 
   const duplicates = findDuplicateNames(files);
@@ -86,14 +97,14 @@ async function main() {
   for (const file of files) {
     const fileName = path.basename(file);
     const base = baseName(file);
-    const source = await readFile(path.join(photosDir, file));
+    const source = await readOriginal(file, manifest[file]);
     const extra = details[fileName] ?? {};
 
     // A short content hash in the file name means a replaced photo gets a new URL,
     // so phones don't keep showing a cached old version.
-    const version = createHash("sha256").update(source).digest("hex").slice(0, 8);
+    const version = manifest[file].sha256.slice(0, 8);
     const outputName = `${slug(base)}-${version}.jpg`;
-    for (const [size, { longEdge, quality }] of Object.entries(SIZES)) {
+    for (const [size, { longEdge, quality }] of Object.entries(IMAGE_SERVICE ? {} : SIZES)) {
       await sharp(source)
         .rotate() // Apply the camera's orientation.
         .resize({ width: longEdge, height: longEdge, fit: "inside", withoutEnlargement: true })
@@ -136,8 +147,8 @@ async function main() {
       ...(title ? { title } : {}),
       ...coordinates,
       // Relative to photos.json, so the library works on any domain.
-      image: `large/${outputName}`,
-      thumbnail: `thumb/${outputName}`,
+      image: IMAGE_SERVICE ? `${IMAGE_SERVICE}/img/${slug(base)}/${SIZES.large.longEdge}?v=${version}` : `large/${outputName}`,
+      thumbnail: IMAGE_SERVICE ? `${IMAGE_SERVICE}/img/${slug(base)}/${SIZES.thumb.longEdge}?v=${version}` : `thumb/${outputName}`,
       ...(shopHandle ? { shopURL: `${STORE_URL}/products/${shopHandle}` } : {}),
     });
     const note = title ?? (coordinates.location ? `GPS ${location.latitude}, ${location.longitude}` : "no caption");
