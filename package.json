@@ -2,11 +2,10 @@
   "name": "zenbite-photos",
   "version": "1.0.0",
   "scripts": {
-    "upload": "node --env-file-if-exists=.env.local scripts/upload.mjs",
-    "build": "node --env-file-if-exists=.env.local scripts/build.mjs"
+    "upload": "node --env-file-if-exists=.env.local scripts/upload.mjs"
   },
   "license": "UNLICENSED",
-  "description": "Photo library for the Zenbite app, published to GitHub Pages. Originals live in a private Vercel Blob store.",
+  "description": "Photo library for the Zenbite app. Originals live in a private Vercel Blob store; stemarsh.com serves the app's photos.json from them.",
   "dependencies": {
     "@vercel/blob": "3.0.0",
     "exifr": "7.1.3",

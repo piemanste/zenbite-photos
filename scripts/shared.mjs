@@ -1,25 +1,9 @@
-// Helpers shared by shrink.mjs and build.mjs.
+// Helpers for the upload script.
 
-import { readdir } from "node:fs/promises";
 import path from "node:path";
 import exifr from "exifr";
 
 export const root = path.resolve(import.meta.dirname, "..");
-export const photosDir = path.join(root, "photos");
-
-const IMAGE_EXTENSIONS = new Set([".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp", ".tif", ".tiff"]);
-
-/// Every image in photos/ (subfolders included), as paths relative to photos/.
-export async function listPhotos(dir = photosDir, prefix = "") {
-  const files = [];
-  for (const entry of await readdir(dir, { withFileTypes: true })) {
-    const relative = path.join(prefix, entry.name);
-    if (entry.isDirectory()) files.push(...(await listPhotos(path.join(dir, entry.name), relative)));
-    else if (IMAGE_EXTENSIONS.has(path.extname(entry.name).toLowerCase())) files.push(relative);
-  }
-  return files.sort((a, b) => a.localeCompare(b));
-}
-
 /// The part of a file name that identifies the original shot. Strips folders, the extension,
 /// and the suffixes Lightroom and Shopify add: "DJI_0720-2-3.jpg" → "dji_0720",
 /// "DJI_0066-Enhanced-NR-3.jpg" → "dji_0066". Also drops the ID Shopify appends when a name is

@@ -1,7 +1,8 @@
 // The original photos live in a private Vercel Blob store (stemarsh-print-files, under
 // originals/), shared with stemarsh.com, which prints from the same files. Nobody can open
-// them by URL. originals.json in this repo lists them; the build downloads each one with
-// BLOB_READ_WRITE_TOKEN and keeps a local copy in .cache/originals/ between runs.
+// them by URL. originals.json in this repo lists them, and the store has a copy of the list
+// at originals/index.json, which stemarsh.com reads. Scripts that need an original download
+// it with BLOB_READ_WRITE_TOKEN and keep a local copy in .cache/originals/.
 
 import { createHash } from "node:crypto";
 import { mkdir, readFile, writeFile, access } from "node:fs/promises";
@@ -48,10 +49,16 @@ export async function readOriginal(fileName, entry) {
   return buffer;
 }
 
-/// Copies the list to the store as originals/index.json, which stemarsh.com reads.
+/// Copies the list to the store as originals/index.json, which stemarsh.com reads to show
+/// the photos and to serve the app's photos.json. photo-details.json's captions, shop links
+/// and "app": false go with each entry.
 export async function publishIndex(manifest) {
   const { put } = await import("@vercel/blob");
-  await put("originals/index.json", JSON.stringify(manifest, null, 2), {
+  const details = JSON.parse(await readFile(path.join(root, "photo-details.json"), "utf8").catch(() => "{}"));
+  const index = Object.fromEntries(
+    Object.entries(manifest).map(([name, entry]) => [name, { ...entry, ...(details[name] ? { details: details[name] } : {}) }]),
+  );
+  await put("originals/index.json", JSON.stringify(index, null, 2), {
     access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json", cacheControlMaxAge: 60,
   });
 }
