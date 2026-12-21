@@ -1,0 +1,1094 @@
+{
+  "DJI_0004.jpg": {
+    "pathname": "originals/27700e89db3f/DJI_0004.jpg",
+    "sha256": "27700e89db3f17edde9f7fbc924f078bf064531b60102b09304dd594e6becd23",
+    "bytes": 1579817,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -33.64,
+      "longitude": 151.29
+    }
+  },
+  "DJI_0026.jpg": {
+    "pathname": "originals/4320e19a5f86/DJI_0026.jpg",
+    "sha256": "4320e19a5f86667457b962e3a5b108a3adb2cc996d575c4e9f2d2c609c96de10",
+    "bytes": 783744,
+    "width": 1796,
+    "height": 2245,
+    "location": {
+      "latitude": -26.94,
+      "longitude": 152.94
+    }
+  },
+  "DJI_0035-2-Enhanced-NR.jpg": {
+    "pathname": "originals/54e5d898d92b/DJI_0035-2-Enhanced-NR.jpg",
+    "sha256": "54e5d898d92b14f4716568e03e7079f667acdb847fef62dd1fdcdb91f360e362",
+    "bytes": 541465,
+    "width": 1463,
+    "height": 1829,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0061.jpg": {
+    "pathname": "originals/193f6af41469/DJI_0061.jpg",
+    "sha256": "193f6af41469bf7c93c725b4b7d0ced30988b5b8e2747f5d287b23df451e4bdd",
+    "bytes": 498440,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0062.jpg": {
+    "pathname": "originals/878b0ab88e1b/DJI_0062.jpg",
+    "sha256": "878b0ab88e1b9482b50a7c810e58fc0c681691aba000a37a9d695ffc543713d2",
+    "bytes": 563642,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0066-Enhanced-NR.jpg": {
+    "pathname": "originals/08fd4124d5cd/DJI_0066-Enhanced-NR.jpg",
+    "sha256": "08fd4124d5cd62664badf323f77e26e3b47016d1c077fcde53aa71cfba24b8ad",
+    "bytes": 1980555,
+    "width": 2370,
+    "height": 2962,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.11
+    }
+  },
+  "DJI_0070-Enhanced-NR.jpg": {
+    "pathname": "originals/75423193300c/DJI_0070-Enhanced-NR.jpg",
+    "sha256": "75423193300ca2dc4f8963a48a89a6bc06c5343cd7d4191023536d2f0f7c4584",
+    "bytes": 825824,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0071-Enhanced-NR-Edit.jpg": {
+    "pathname": "originals/5c3b91083651/DJI_0071-Enhanced-NR-Edit.jpg",
+    "sha256": "5c3b910836514127fb1d13c73099dc05a835e7113b6c9dcbb4da59bc85a7f6be",
+    "bytes": 624278,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": 53.14,
+      "longitude": -1.95
+    }
+  },
+  "DJI_0073-Enhanced-NR.jpg": {
+    "pathname": "originals/3cd650b2d95b/DJI_0073-Enhanced-NR.jpg",
+    "sha256": "3cd650b2d95b95069c249e953fca3a01095d3bdbfc13ab369812d1ce3964a9d8",
+    "bytes": 774551,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0075-Enhanced-NR.jpg": {
+    "pathname": "originals/d37a8f2485fd/DJI_0075-Enhanced-NR.jpg",
+    "sha256": "d37a8f2485fd7eb8f7753bbf8b5e30ee71b66c5fa68b0593d6a3c108e5006b49",
+    "bytes": 861711,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0089.jpg": {
+    "pathname": "originals/21be602392e7/DJI_0089.jpg",
+    "sha256": "21be602392e796526a97cd63c3391cbb132e8d2f950fec1364c6184a42eaab59",
+    "bytes": 793725,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0093-Enhanced-NR.jpg": {
+    "pathname": "originals/f25900b343d9/DJI_0093-Enhanced-NR.jpg",
+    "sha256": "f25900b343d93ca9c6a2e7a6468995978c736bacbe7962bde3e7876555cd3f37",
+    "bytes": 1004814,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0140-Edit-4.jpg": {
+    "pathname": "originals/f32b5f6f05ad/DJI_0140-Edit-4.jpg",
+    "sha256": "f32b5f6f05adeae1a7dcdc98df2846a990540d8c9b2e5bd2b29f999ace3fb101",
+    "bytes": 1144730,
+    "width": 2250,
+    "height": 3000,
+    "location": null
+  },
+  "DJI_0147-Edit.jpg": {
+    "pathname": "originals/2de23d190a21/DJI_0147-Edit.jpg",
+    "sha256": "2de23d190a215b6b3eff6285abec4d7dcad31f014f3b76a53e3ccaadc2cafaea",
+    "bytes": 1099647,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.53,
+      "longitude": 153.09
+    }
+  },
+  "DJI_0172.jpg": {
+    "pathname": "originals/2f3af977ede5/DJI_0172.jpg",
+    "sha256": "2f3af977ede5170c80fc552ae795f4a2e4a132d5ac416bc3fc4dd70a8aeadc5f",
+    "bytes": 1811997,
+    "width": 2250,
+    "height": 3000,
+    "location": {
+      "latitude": -26.69,
+      "longitude": 152.86
+    }
+  },
+  "DJI_0188-Enhanced-NR.jpg": {
+    "pathname": "originals/548d63bc0054/DJI_0188-Enhanced-NR.jpg",
+    "sha256": "548d63bc00540c38af0ae263587b8fc2d16869a9b1da17f3c1cbdcec706eafdb",
+    "bytes": 905654,
+    "width": 2030,
+    "height": 2538,
+    "location": {
+      "latitude": -26.54,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0197.jpg": {
+    "pathname": "originals/b2b6cca83738/DJI_0197.jpg",
+    "sha256": "b2b6cca83738f59e9c114ad8cb51e67a070df37e1fe3640dc95a660fc81186ac",
+    "bytes": 1183032,
+    "width": 2247,
+    "height": 3000,
+    "location": {
+      "latitude": -26.55,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0200.jpg": {
+    "pathname": "originals/c22f0d9717d1/DJI_0200.jpg",
+    "sha256": "c22f0d9717d19dc39a8c16d4c9da02ece3c6f6d8ec6aba6bdb64fc89904e5aca",
+    "bytes": 834015,
+    "width": 2247,
+    "height": 3000,
+    "location": {
+      "latitude": -26.55,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0202.jpg": {
+    "pathname": "originals/4a1acfd012d7/DJI_0202.jpg",
+    "sha256": "4a1acfd012d7393d7625a771b6bb4cec95dd365bee4dd60e78096c57ecaaffdc",
+    "bytes": 1668464,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0211-2-Enhanced-NR.jpg": {
+    "pathname": "originals/28d47248a5d2/DJI_0211-2-Enhanced-NR.jpg",
+    "sha256": "28d47248a5d24d65e0cf86fa84f810bea650a9eb7b9d902c8a22c976eb0ffd37",
+    "bytes": 894711,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.56,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0253.jpg": {
+    "pathname": "originals/9270af753ae9/DJI_0253.jpg",
+    "sha256": "9270af753ae9b5a68ebe32ea5bcabb81df50fba3b5295cfc6af1024058044efb",
+    "bytes": 1387406,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.7,
+      "longitude": 152.87
+    }
+  },
+  "DJI_0293-2-Enhanced-NR-Duplicate.jpg": {
+    "pathname": "originals/363812a2bac6/DJI_0293-2-Enhanced-NR-Duplicate.jpg",
+    "sha256": "363812a2bac6f304530bcb9bc43e9dea8ae58987a136b68414a8905e109057f4",
+    "bytes": 1030579,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -33.56,
+      "longitude": 115.07
+    }
+  },
+  "DJI_0351-Enhanced-NR.jpg": {
+    "pathname": "originals/07797b12fc9d/DJI_0351-Enhanced-NR.jpg",
+    "sha256": "07797b12fc9ddd5e3c306c4f6e96fcf6a2fe4afa50a4ef2e3f5118b2890b8388",
+    "bytes": 1482662,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -33.63,
+      "longitude": 151.31
+    }
+  },
+  "DJI_0351-sandbar.jpg": {
+    "pathname": "originals/836663180861/DJI_0351-sandbar.jpg",
+    "sha256": "836663180861bfdd417c48053904d87376747d7d84009fafa80a1afcc944399a",
+    "bytes": 1418304,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -33.61,
+      "longitude": 115.12
+    }
+  },
+  "DJI_0352-Edit.jpg": {
+    "pathname": "originals/0c7a6e56f7fc/DJI_0352-Edit.jpg",
+    "sha256": "0c7a6e56f7fce274945a084d63028532c152045746f13a78e1d860ad6165f478",
+    "bytes": 1395432,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.08
+    }
+  },
+  "DJI_0375-Enhanced-NR.jpg": {
+    "pathname": "originals/b937b1d8e254/DJI_0375-Enhanced-NR.jpg",
+    "sha256": "b937b1d8e2545deaee3dffbc6094f4f278116e04123054fbd4701c14c8625642",
+    "bytes": 1105494,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.49,
+      "longitude": 153.04
+    }
+  },
+  "DJI_0389-Enhanced-NR.jpg": {
+    "pathname": "originals/be8fb36500c8/DJI_0389-Enhanced-NR.jpg",
+    "sha256": "be8fb36500c88b18e12a4458d3c5ad1a1483ef24c3b1b77f1f636f1a8ac5730b",
+    "bytes": 866655,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.52,
+      "longitude": 153.03
+    }
+  },
+  "DJI_0445.jpg": {
+    "pathname": "originals/32044a677840/DJI_0445.jpg",
+    "sha256": "32044a677840d82b5fed326c511f30ee9ec7cccfdd446af01dbac061ef2dc044",
+    "bytes": 938728,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.41,
+      "longitude": 153.11
+    }
+  },
+  "DJI_0465-Duplicate.jpg": {
+    "pathname": "originals/3fa9afac72b3/DJI_0465-Duplicate.jpg",
+    "sha256": "3fa9afac72b3abe3d82c0b9e8cb849e1d51a3632a579aeceb5229a33cdaa82ad",
+    "bytes": 1264472,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.38,
+      "longitude": 153.09
+    }
+  },
+  "DJI_0470.jpg": {
+    "pathname": "originals/2c6eae58607d/DJI_0470.jpg",
+    "sha256": "2c6eae58607dd84fcf2990eb662378a39191db7814ca6596e606f054e9857cd7",
+    "bytes": 1210981,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.13,
+      "longitude": 153.1
+    }
+  },
+  "DJI_0474-Enhanced-NR.jpg": {
+    "pathname": "originals/a1409f5596ca/DJI_0474-Enhanced-NR.jpg",
+    "sha256": "a1409f5596cafff06da9fdb879184e1f34df206e60a40eebe93591a172e1d043",
+    "bytes": 1271496,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.13,
+      "longitude": 153.11
+    }
+  },
+  "DJI_0479.jpg": {
+    "pathname": "originals/7be51c0a0758/DJI_0479.jpg",
+    "sha256": "7be51c0a0758b73545c1d80dc4da1a3908c5f0770b4fb1a5cd87231a07ae1203",
+    "bytes": 1601719,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.44,
+      "longitude": 153.05
+    }
+  },
+  "DJI_0485.jpg": {
+    "pathname": "originals/37262b19c11e/DJI_0485.jpg",
+    "sha256": "37262b19c11e500d376d6388123cfddd8476490c42893adcc079a3913d33a7fd",
+    "bytes": 1277340,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.44,
+      "longitude": 153.05
+    }
+  },
+  "DJI_0486.jpg": {
+    "pathname": "originals/cb4f96caff3c/DJI_0486.jpg",
+    "sha256": "cb4f96caff3c4d57627d8934be19f20c8dbd6644cd1d429f6b0005dab8d25d01",
+    "bytes": 1376392,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.44,
+      "longitude": 153.05
+    }
+  },
+  "DJI_0489.jpg": {
+    "pathname": "originals/e636bd865a99/DJI_0489.jpg",
+    "sha256": "e636bd865a99fe1e471bd8b3c8946ace580d70b7ef8bdc6abe2fc230ec8e3ad2",
+    "bytes": 1439872,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.44,
+      "longitude": 153.05
+    }
+  },
+  "DJI_0496-Enhanced-NR.jpg": {
+    "pathname": "originals/fed718468ddf/DJI_0496-Enhanced-NR.jpg",
+    "sha256": "fed718468ddf07bb17e5dbd3905abbd29968dbc16cac50e07c55ec81c084c0c8",
+    "bytes": 821677,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -33.66,
+      "longitude": 151.31
+    }
+  },
+  "DJI_0539.jpg": {
+    "pathname": "originals/d53ddc399199/DJI_0539.jpg",
+    "sha256": "d53ddc399199cda5d9ce6ab9e70046c1cf75908618e194775c62584ff804624b",
+    "bytes": 602482,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -28.18,
+      "longitude": 114.26
+    }
+  },
+  "DJI_0542.jpg": {
+    "pathname": "originals/fd204a263d4c/DJI_0542.jpg",
+    "sha256": "fd204a263d4c94936813ad4fa36993f8d8aec8f2d2ad0c0dcb8715ec1d328d29",
+    "bytes": 963311,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.81,
+      "longitude": 153.14
+    }
+  },
+  "DJI_0584-Enhanced-NR.jpg": {
+    "pathname": "originals/e6d478683eda/DJI_0584-Enhanced-NR.jpg",
+    "sha256": "e6d478683eda3e9d61ae5660c5e6515da95024a651037a03c10e0e7178bad420",
+    "bytes": 2031137,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.6,
+      "longitude": 152.83
+    }
+  },
+  "DJI_0617-Enhanced-NR.jpg": {
+    "pathname": "originals/763d14461452/DJI_0617-Enhanced-NR.jpg",
+    "sha256": "763d14461452c4a6cde4614da50113f3a5d0e89504fb7bef56676416428148e5",
+    "bytes": 1319728,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -29.43,
+      "longitude": 153.37
+    }
+  },
+  "DJI_0624.jpg": {
+    "pathname": "originals/4903f8771565/DJI_0624.jpg",
+    "sha256": "4903f877156588e0b1225bc80bf3cad24f040f4713f7986b6c85409fa981e578",
+    "bytes": 976708,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.93,
+      "longitude": 153.18
+    }
+  },
+  "DJI_0632-Duplicate.jpg": {
+    "pathname": "originals/3198d1541877/DJI_0632-Duplicate.jpg",
+    "sha256": "3198d154187787b13b22c0e1eed81dfff5d18d723f1deb9524f46d2f7e5e0c13",
+    "bytes": 1575238,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -22.1,
+      "longitude": 113.88
+    }
+  },
+  "DJI_0635-Enhanced-NR.jpg": {
+    "pathname": "originals/c9b7995fba5a/DJI_0635-Enhanced-NR.jpg",
+    "sha256": "c9b7995fba5a08b8441b62aa5068e1362993cc8882c419229d31339cf658c721",
+    "bytes": 837959,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.94,
+      "longitude": 153.18
+    }
+  },
+  "DJI_0647.jpg": {
+    "pathname": "originals/2c42f93c7cb5/DJI_0647.jpg",
+    "sha256": "2c42f93c7cb52035c82d2cc3a3ba7f85eab9f23254973582047bef9e13ac6024",
+    "bytes": 1270373,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -22.1,
+      "longitude": 113.89
+    }
+  },
+  "DJI_0670.jpg": {
+    "pathname": "originals/605b25cdb3b5/DJI_0670.jpg",
+    "sha256": "605b25cdb3b5cc7eff18a43612721bdd631cb0f14232ddbd46cb5fcf230a515a",
+    "bytes": 1406588,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -22.03,
+      "longitude": 113.91
+    }
+  },
+  "DJI_0698-Enhanced-NR.jpg": {
+    "pathname": "originals/272f9822ab73/DJI_0698-Enhanced-NR.jpg",
+    "sha256": "272f9822ab733d91e7206464a3bddc85ece5629843a4e62ec9e36a300fe12b85",
+    "bytes": 2621752,
+    "width": 3000,
+    "height": 3000,
+    "location": {
+      "latitude": -26.62,
+      "longitude": 152.63
+    }
+  },
+  "DJI_0720-2.jpg": {
+    "pathname": "originals/9803267ed8e7/DJI_0720-2.jpg",
+    "sha256": "9803267ed8e78e4e1adefa2068820b1e0152ad818cc556f5efdd30e0c2bbe0ce",
+    "bytes": 1393337,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "DJI_0721-Enhanced-NR.jpg": {
+    "pathname": "originals/3a21b7a6f48a/DJI_0721-Enhanced-NR.jpg",
+    "sha256": "3a21b7a6f48ae8bf42d6b3b321854782bebdc35715c75b679ed7746790afbae0",
+    "bytes": 1335438,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.39,
+      "longitude": 153.12
+    }
+  },
+  "DJI_0736.jpg": {
+    "pathname": "originals/698f5cf991f9/DJI_0736.jpg",
+    "sha256": "698f5cf991f98db768fe356f0cae4bc7a94b7edcbe61722f00a0b85d514acb24",
+    "bytes": 848903,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -23.16,
+      "longitude": 113.76
+    }
+  },
+  "DJI_0758-Enhanced-NR-Duplicate.jpg": {
+    "pathname": "originals/ebb1e92ed7f7/DJI_0758-Enhanced-NR-Duplicate.jpg",
+    "sha256": "ebb1e92ed7f758969fec55dfbc3b979182ad572fb4e3ebf3d783ea7af1969116",
+    "bytes": 1500818,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -23.28,
+      "longitude": 113.9
+    }
+  },
+  "DJI_0761-Enhanced-NR.jpg": {
+    "pathname": "originals/f2b4733883f3/DJI_0761-Enhanced-NR.jpg",
+    "sha256": "f2b4733883f3bec95e626e9dfd478afd16b9fc5580524f5d5009facca95772ff",
+    "bytes": 1040767,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -23.28,
+      "longitude": 113.9
+    }
+  },
+  "DJI_0782-Enhanced-NR.jpg": {
+    "pathname": "originals/0a8bea797c34/DJI_0782-Enhanced-NR.jpg",
+    "sha256": "0a8bea797c34803b054c38cd0a631f74d7c6a1f4203b3a8c191d35fc20b9d8f5",
+    "bytes": 2602551,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.9,
+      "longitude": 113.53
+    }
+  },
+  "DJI_0801-Enhanced-NR.jpg": {
+    "pathname": "originals/901f41508c78/DJI_0801-Enhanced-NR.jpg",
+    "sha256": "901f41508c7863bdad076cf44371d1840852d6405ec94a67b096f89c26ae6de0",
+    "bytes": 1344807,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.65,
+      "longitude": 153.1
+    }
+  },
+  "DJI_0805-Duplicate.jpg": {
+    "pathname": "originals/2505e188e6d8/DJI_0805-Duplicate.jpg",
+    "sha256": "2505e188e6d8376cc4d4d949295569090fdb8a9518c01cadee5a0f4f67c8c681",
+    "bytes": 1096124,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.65,
+      "longitude": 153.1
+    }
+  },
+  "DJI_0806-Duplicate.jpg": {
+    "pathname": "originals/008e5de8dc99/DJI_0806-Duplicate.jpg",
+    "sha256": "008e5de8dc994e1e8c75b30c6ff7991949bd4b54d91098b4be6519c06d134208",
+    "bytes": 2156923,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.8,
+      "longitude": 113.72
+    }
+  },
+  "DJI_0830-Enhanced-NR.jpg": {
+    "pathname": "originals/071bf80a885f/DJI_0830-Enhanced-NR.jpg",
+    "sha256": "071bf80a885f5b9ad9646de5f9123a13a28472b1ad22e6d8e82d32fc7b2dd678",
+    "bytes": 1384369,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.65,
+      "longitude": 153.1
+    }
+  },
+  "DJI_0833-Enhanced-NR.jpg": {
+    "pathname": "originals/a0c982b43a32/DJI_0833-Enhanced-NR.jpg",
+    "sha256": "a0c982b43a3233e49a5ca99e57e2678c6453c669862c2fecade030c4225719cc",
+    "bytes": 1034176,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.65,
+      "longitude": 153.1
+    }
+  },
+  "DJI_0840-Enhanced-NR.jpg": {
+    "pathname": "originals/85fd8024ecd2/DJI_0840-Enhanced-NR.jpg",
+    "sha256": "85fd8024ecd2a53de5588f7b68d436fa48039e671f642eed50feee94c3676bb3",
+    "bytes": 1278299,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.52,
+      "longitude": 153.03
+    }
+  },
+  "DJI_0842.jpg": {
+    "pathname": "originals/3bd667c14fc0/DJI_0842.jpg",
+    "sha256": "3bd667c14fc0838b6c0031498011758537752ff21b87163a93557fdaec2a3346",
+    "bytes": 1247572,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.21,
+      "longitude": 113.76
+    }
+  },
+  "DJI_0848-Duplicate.jpg": {
+    "pathname": "originals/2b7369edafbd/DJI_0848-Duplicate.jpg",
+    "sha256": "2b7369edafbdcb0aa266759bfd82060181cfcc797e3dbddb2fdd8c6abc310488",
+    "bytes": 1989317,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.21,
+      "longitude": 113.76
+    }
+  },
+  "DJI_0870.jpg": {
+    "pathname": "originals/742b1424469d/DJI_0870.jpg",
+    "sha256": "742b1424469df4ffb1ce1697d8a7c9983172b5778e96b01af446d2ee644caa72",
+    "bytes": 967723,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.92,
+      "longitude": 153.01
+    }
+  },
+  "DJI_0920-Enhanced-NR.jpg": {
+    "pathname": "originals/e3f073d41f4b/DJI_0920-Enhanced-NR.jpg",
+    "sha256": "e3f073d41f4b4516e640aeb62fbc848c62666cf666a9b2fdd64c10ef3a04dc8d",
+    "bytes": 1227787,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -30.52,
+      "longitude": 115.05
+    }
+  },
+  "DJI_0923.jpg": {
+    "pathname": "originals/83e05fac7a35/DJI_0923.jpg",
+    "sha256": "83e05fac7a358f4401e276846b422314e9a66c06684fcc2e2f2ab9c7f76055a2",
+    "bytes": 1655950,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -30.52,
+      "longitude": 115.05
+    }
+  },
+  "DJI_0937.jpg": {
+    "pathname": "originals/1ba908175137/DJI_0937.jpg",
+    "sha256": "1ba908175137d089d6d64f3d74c82195940d957a85c9b037566547fcc8f95c14",
+    "bytes": 1492550,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.92,
+      "longitude": 153.17
+    }
+  },
+  "DJI_0943-Enhanced-NR.jpg": {
+    "pathname": "originals/7723f7fb7ff3/DJI_0943-Enhanced-NR.jpg",
+    "sha256": "7723f7fb7ff331432fbf14a277568c22e1a5c53196b69764e25ff4b72dee58a2",
+    "bytes": 937383,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.93,
+      "longitude": 153.18
+    }
+  },
+  "DJI_0947.jpg": {
+    "pathname": "originals/ce530eabad9e/DJI_0947.jpg",
+    "sha256": "ce530eabad9e97e338db88179f72bab32b3e421da2cc0e7c52ffde1bc43e881c",
+    "bytes": 1048014,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": 50.69,
+      "longitude": -3.09
+    }
+  },
+  "DJI_0952-Enhanced-NR.jpg": {
+    "pathname": "originals/e3e2420be0a6/DJI_0952-Enhanced-NR.jpg",
+    "sha256": "e3e2420be0a61af0eff40f1cf3b809cf696e2b583e6604ad74f9e6516875c1d4",
+    "bytes": 1604720,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": 50.69,
+      "longitude": -3.09
+    }
+  },
+  "DJI_0986.jpg": {
+    "pathname": "originals/29f8c2403688/DJI_0986.jpg",
+    "sha256": "29f8c24036889846c2bb7834a259cc8703d795f61d02c66bdfdd0c3f80fd1cdd",
+    "bytes": 967902,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -25.94,
+      "longitude": 153.19
+    }
+  },
+  "DJI_20250522115948_0058_D.jpg": {
+    "pathname": "originals/0bd54a2073e6/DJI_20250522115948_0058_D.jpg",
+    "sha256": "0bd54a2073e635809a8fde7acbe2c19bcce37d59967420dcca51b1cd4d16c25b",
+    "bytes": 1585827,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.96,
+      "longitude": 152.94
+    }
+  },
+  "DJI_20250611095554_0023_D.jpg": {
+    "pathname": "originals/a2ebc38a235f/DJI_20250611095554_0023_D.jpg",
+    "sha256": "a2ebc38a235f5d36288ee7cdc99e2f235f120029b82381435e8e64321cdc2652",
+    "bytes": 1914403,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.55,
+      "longitude": 153.1
+    }
+  },
+  "DJI_20250717094733_0134_D.jpg": {
+    "pathname": "originals/09fd188cf2b8/DJI_20250717094733_0134_D.jpg",
+    "sha256": "09fd188cf2b8458bf5a2f9e8a8736bb6b714b65055b9b7ab8b7ab7e6940ab5af",
+    "bytes": 1005978,
+    "width": 2000,
+    "height": 3000,
+    "location": {
+      "latitude": -26.54,
+      "longitude": 153.12
+    }
+  },
+  "DJI_20250728105230_0036_D.jpg": {
+    "pathname": "originals/0ed31bf53fac/DJI_20250728105230_0036_D.jpg",
+    "sha256": "0ed31bf53fac23ce2cd82a90b1ec5bcfd0d80ed42951c53afe2ce2b12ce58949",
+    "bytes": 301613,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -44.17,
+      "longitude": 170.21
+    }
+  },
+  "DJI_20250804094721_0097_D.jpg": {
+    "pathname": "originals/c6a9bbcf9401/DJI_20250804094721_0097_D.jpg",
+    "sha256": "c6a9bbcf94017668f9ce3e34ee8262f8d759e6c9c736beeb0c7b99cb523edfd1",
+    "bytes": 396924,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -44.51,
+      "longitude": 169.25
+    }
+  },
+  "DJI_20250804101937_0117_D.jpg": {
+    "pathname": "originals/4827ee0a812c/DJI_20250804101937_0117_D.jpg",
+    "sha256": "4827ee0a812c3e7650f822bf9bd97a33ecc5094e464455b5ae98ebc728bc990d",
+    "bytes": 1823708,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -44.43,
+      "longitude": 169.18
+    }
+  },
+  "DJI_20250804102031_0123_D.jpg": {
+    "pathname": "originals/0d7586b5e8ae/DJI_20250804102031_0123_D.jpg",
+    "sha256": "0d7586b5e8aedeb53762fe0ef2c411987e022ff8c77b9d5938135707f77cb8e4",
+    "bytes": 1361634,
+    "width": 2000,
+    "height": 3000,
+    "location": {
+      "latitude": -44.43,
+      "longitude": 169.18
+    }
+  },
+  "DJI_20250807090625_0162_D.jpg": {
+    "pathname": "originals/3c41d934a9bf/DJI_20250807090625_0162_D.jpg",
+    "sha256": "3c41d934a9bfa70ed1b736082d95c81d9282a869ce6f3f19081e7216f11ce170",
+    "bytes": 1427297,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -43.2,
+      "longitude": 171.75
+    }
+  },
+  "DJI_20250904111151_0232_D.jpg": {
+    "pathname": "originals/7b31fcba6593/DJI_20250904111151_0232_D.jpg",
+    "sha256": "7b31fcba6593dc8b8760565572681441855cd7a5e20cac974df80b3365eda81a",
+    "bytes": 1234058,
+    "width": 2000,
+    "height": 3000,
+    "location": {
+      "latitude": -26.42,
+      "longitude": 153.14
+    }
+  },
+  "DJI_20250922082852_0361_D.jpg": {
+    "pathname": "originals/0de05f2c0c34/DJI_20250922082852_0361_D.jpg",
+    "sha256": "0de05f2c0c34dc4bb84c7e05bc02e5f85c26781629f86328e2e52ec28a758e6e",
+    "bytes": 608340,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.54,
+      "longitude": 153.11
+    }
+  },
+  "GOPR0229.jpg": {
+    "pathname": "originals/e3e123a80e31/GOPR0229.jpg",
+    "sha256": "e3e123a80e31034f77354ce262b100dcc60147c05d8b0df250263f40f14d6179",
+    "bytes": 369093,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "GOPR0603-Enhanced-NR.jpg": {
+    "pathname": "originals/96a4547b927f/GOPR0603-Enhanced-NR.jpg",
+    "sha256": "96a4547b927f590ab3e406d00eaa2d9cc755fbdfda54fd100798744819895c5b",
+    "bytes": 508205,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "IMG_2651.jpg": {
+    "pathname": "originals/73487b5a95bc/IMG_2651.jpg",
+    "sha256": "73487b5a95bc0aad351a5e16693773fad826d18bb3da72acb384639372a9777b",
+    "bytes": 1308320,
+    "width": 2250,
+    "height": 3000,
+    "location": {
+      "latitude": -27.81,
+      "longitude": 114.48
+    }
+  },
+  "IMG_2947.jpg": {
+    "pathname": "originals/b28c021c9ba6/IMG_2947.jpg",
+    "sha256": "b28c021c9ba65698f95986b25e4a284f67e269027c0a44d726ca8eb4715cc6c1",
+    "bytes": 1758988,
+    "width": 2250,
+    "height": 3000,
+    "location": {
+      "latitude": -43.72,
+      "longitude": 170.1
+    }
+  },
+  "IMG_3445.jpg": {
+    "pathname": "originals/04c0504b03e9/IMG_3445.jpg",
+    "sha256": "04c0504b03e9fcf2a5ce99de45f423b5ed4752b2cf627ee7da88e71464ce1cc0",
+    "bytes": 556224,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -44.7,
+      "longitude": 169.12
+    }
+  },
+  "IMG_3636.jpg": {
+    "pathname": "originals/93b409236579/IMG_3636.jpg",
+    "sha256": "93b40923657976aeefb97b0fa46f247ad84db87653e321992e671469332b49cf",
+    "bytes": 521112,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -42.8,
+      "longitude": 170.9
+    }
+  },
+  "P5190152-Edit.jpg": {
+    "pathname": "originals/af696433ccd3/P5190152-Edit.jpg",
+    "sha256": "af696433ccd3b5b0c9ad7b52ca5cabdc1547d7c39dde9f8ecfca5634bb7ca97e",
+    "bytes": 1545260,
+    "width": 2250,
+    "height": 3000,
+    "location": null
+  },
+  "P5250278-Edit.jpg": {
+    "pathname": "originals/5bdd6a0ac4b2/P5250278-Edit.jpg",
+    "sha256": "5bdd6a0ac4b21e02207a6d584f18c6ca504e4302514c69c812f735e3cab9d283",
+    "bytes": 732596,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P5250288.jpg": {
+    "pathname": "originals/ac3e9d0c7f9c/P5250288.jpg",
+    "sha256": "ac3e9d0c7f9c2b458bf3dbb4ef58343ea350aa1e183f7e312b4a8ad3db6afe91",
+    "bytes": 551807,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P6150528-Edit.jpg": {
+    "pathname": "originals/f489cf220956/P6150528-Edit.jpg",
+    "sha256": "f489cf22095616cdf26492ef897c9af336491df198fbc55e8950d8890987465f",
+    "bytes": 411465,
+    "width": 2250,
+    "height": 3000,
+    "location": null
+  },
+  "P7070615-2-Enhanced-NR-Duplicate.jpg": {
+    "pathname": "originals/f4688c3e816b/P7070615-2-Enhanced-NR-Duplicate.jpg",
+    "sha256": "f4688c3e816b0b05956a634abf0f719a2f3f9e3112a2304f2f2d4ad7f7a62e93",
+    "bytes": 398469,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P7070646-Edit.jpg": {
+    "pathname": "originals/64cdd8356591/P7070646-Edit.jpg",
+    "sha256": "64cdd835659147d6b6a4efad7e06fcfe6371a2c26fa86a0085e6c0b812373010",
+    "bytes": 608739,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P8010783-Enhanced-NR.jpg": {
+    "pathname": "originals/95fb5cccdd60/P8010783-Enhanced-NR.jpg",
+    "sha256": "95fb5cccdd60d5d8e5ad83749ccdd2a234d02906dd7bfd29b4183d61379db77a",
+    "bytes": 996673,
+    "width": 2250,
+    "height": 3000,
+    "location": null
+  },
+  "P8010853-Edit.jpg": {
+    "pathname": "originals/bdc58a59f8f9/P8010853-Edit.jpg",
+    "sha256": "bdc58a59f8f9a014d3f8dc741904120912c61ad4c37b984857285f61e4e649bb",
+    "bytes": 499655,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P8020119.jpg": {
+    "pathname": "originals/95fabd063573/P8020119.jpg",
+    "sha256": "95fabd06357331e774fcc8d97ced266975c26f2eef02afba5fa47c37147b260d",
+    "bytes": 920215,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P8020157.jpg": {
+    "pathname": "originals/cf65e03bb968/P8020157.jpg",
+    "sha256": "cf65e03bb96861c1e5a97548531c9dc3326428fa2b3889e4fd8c84cb19ca43db",
+    "bytes": 329464,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P8060535.jpg": {
+    "pathname": "originals/7580de83472b/P8060535.jpg",
+    "sha256": "7580de83472baee754fda79caa7d3036623141c39db9df399d5782c240f7904f",
+    "bytes": 747195,
+    "width": 2250,
+    "height": 3000,
+    "location": null
+  },
+  "P8230914-Enhanced-NR-Duplicate.jpg": {
+    "pathname": "originals/fe049a24c4b0/P8230914-Enhanced-NR-Duplicate.jpg",
+    "sha256": "fe049a24c4b099f398a6c1ed2e0b1be772e71b9b3647f4fbca6b91aeeeac5c39",
+    "bytes": 1042624,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -26.51,
+      "longitude": 153.03
+    }
+  },
+  "P8230927.jpg": {
+    "pathname": "originals/8e01ae58cad5/P8230927.jpg",
+    "sha256": "8e01ae58cad573c9466bea95d99fcae61f5122b3c0b7db05d5b8adffee9dc59c",
+    "bytes": 1239310,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P8230937-Edit.jpg": {
+    "pathname": "originals/fed1a325daea/P8230937-Edit.jpg",
+    "sha256": "fed1a325daea311e8eba897fffab1b141feddc92c9ce06e160b2dab96b62e521",
+    "bytes": 994177,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P8230950.jpg": {
+    "pathname": "originals/b3401f908ef5/P8230950.jpg",
+    "sha256": "b3401f908ef5cc45fb56d28e2d53dc9e08afb2a8e7a402cfcde395f302adef46",
+    "bytes": 1634028,
+    "width": 2250,
+    "height": 3000,
+    "location": {
+      "latitude": -26.78,
+      "longitude": 152.88
+    }
+  },
+  "P9041055-Enhanced-NR.jpg": {
+    "pathname": "originals/d0997eb6499d/P9041055-Enhanced-NR.jpg",
+    "sha256": "d0997eb6499d5a85aaa6d174b45a1060266af7ccb88ad38499ca4f4cd4db1465",
+    "bytes": 294949,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P9061315-Edit.jpg": {
+    "pathname": "originals/610c68343630/P9061315-Edit.jpg",
+    "sha256": "610c68343630382085efd58ebdf6059238f93f5445cc7b48550806ce599c1081",
+    "bytes": 658528,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  },
+  "P9081434.jpg": {
+    "pathname": "originals/fa43e62b179f/P9081434.jpg",
+    "sha256": "fa43e62b179f5357a1c9024669b7c082947bf4c131a2c6a00abf870d069fd5a0",
+    "bytes": 775439,
+    "width": 2400,
+    "height": 3000,
+    "location": {
+      "latitude": -23.44,
+      "longitude": 151.92
+    }
+  },
+  "PA111692-Edit-Edit.jpg": {
+    "pathname": "originals/974434f78231/PA111692-Edit-Edit.jpg",
+    "sha256": "974434f782317c46b79e216626ee3f5cf6bb82997fa729d7902cd2a1fd176280",
+    "bytes": 450456,
+    "width": 2250,
+    "height": 3000,
+    "location": {
+      "latitude": -26.53,
+      "longitude": 153.09
+    }
+  },
+  "PA111700-2-Enhanced-NR.jpg": {
+    "pathname": "originals/3e70fa20e5a9/PA111700-2-Enhanced-NR.jpg",
+    "sha256": "3e70fa20e5a92f8c2df76c06b69abf321afc633f802d0ed8a03ab9328354d552",
+    "bytes": 816111,
+    "width": 2250,
+    "height": 3000,
+    "location": null
+  },
+  "PB031765-Edit.jpg": {
+    "pathname": "originals/dec45f6f7222/PB031765-Edit.jpg",
+    "sha256": "dec45f6f72225708f35f9c329519bc8e74b6757f4b0a60dedbc2423ad5205294",
+    "bytes": 1076615,
+    "width": 2400,
+    "height": 3000,
+    "location": null
+  }
+}
